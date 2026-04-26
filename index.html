@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Orvexa Cloud | High-Performance VPS & Game Server Hosting</title>
+    <meta name="description" content="Orvexa Cloud provides enterprise-grade VPS hosting with AMD EPYC and Intel Xeon processors, plus Minecraft server hosting for developers and gamers in India.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Orvexa Cloud">
+    <meta name="keywords" content="VPS hosting, Minecraft hosting, AMD EPYC, Intel Xeon, cloud hosting India, game server hosting">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Orvexa Cloud">
+    <meta property="og:description" content="High-performance VPS & Game Server Hosting">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #05070F;
+            color: #EDF2FF;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 200, 255, 0.08), transparent 60%),
+                        radial-gradient(circle at 80% 70%, rgba(120, 80, 255, 0.08), transparent 70%);
+            z-index: -2;
+        }
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(70, 130, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(70, 130, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 4rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: rgba(8, 12, 28, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 0.8rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #3EC1F0, #A55CFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #5E8AFF;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #CBD5FF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #5EE3FF;
+        }
+        .discord-link {
+            background: #5865F2;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .panel-link {
+            background: linear-gradient(95deg, #1F2A50, #0F172F);
+            border: 1px solid #40C4FF;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin: 2rem 0 3rem;
+        }
+        .company-name-badge {
+            background: rgba(0, 200, 255, 0.15);
+            border: 1px solid #3EC1F0;
+            display: inline-flex;
+            gap: 0.6rem;
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #97E9FF, #C084FC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #B0C0EA;
+            max-width: 700px;
+            margin: 1.5rem auto;
+        }
+
+        /* Company Profile Card (matches your application details) */
+        .profile-card {
+            background: rgba(12, 18, 34, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(66, 153, 225, 0.4);
+        }
+        .profile-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .profile-info {
+            flex: 2;
+        }
+        .profile-info h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #7EE0FF;
+        }
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .info-item {
+            background: #0A1025;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        .stats-box {
+            flex: 1;
+            background: #0C1124;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        /* Plans Section */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #2A3250;
+            padding-bottom: 0.8rem;
+        }
+        .tab {
+            background: none;
+            border: none;
+            color: #9BA9D6;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .tab.active {
+            background: #18224A;
+            color: #71E5FF;
+        }
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .plan-card {
+            background: rgba(18, 24, 45, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.6rem;
+            border: 1px solid rgba(70, 130, 230, 0.4);
+            transition: 0.25s;
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: #3E9EFF;
+        }
+        .cpu-tag {
+            background: #0D1430;
+            padding: 0.2rem 1rem;
+            border-radius: 24px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .plan-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0.8rem 0;
+            color: #CBF5FF;
+        }
+        .price small {
+            font-size: 0.75rem;
+        }
+        .features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .features li {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .btn-order {
+            width: 100%;
+            background: rgba(62, 158, 255, 0.2);
+            border: 1px solid #3E9EFF;
+            padding: 0.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+        }
+        .btn-order:hover {
+            background: #3E9EFF;
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: #0B1122;
+            border-radius: 1.5rem;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            border: 1px solid #2C3D6E;
+        }
+        .copy-btn {
+            background: #182042;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            color: #B8D0FF;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #5F7090;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .navbar { flex-direction: column; }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: #0E172F;
+            backdrop-filter: blur(20px);
+            border: 1px solid #3BC0FF;
+            border-radius: 48px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="grid-bg"></div>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="navbar fade-up">
+        <div class="logo">ORVEXA CLOUD <span>☁️</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#plans">VPS</a>
+            <a href="#minecraft">Minecraft</a>
+            <a href="#company">Company</a>
+            <a href="https://panel.orvexacloud.qzz.io" target="_blank" class="panel-link"><i class="fas fa-tachometer-alt"></i> Panel</a>
+            <a href="https://discord.gg/GrfeebAEDk" target="_blank" class="discord-link"><i class="fab fa-discord"></i> Discord</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero fade-up">
+        <div class="company-name-badge">
+            <i class="fas fa-check-circle"></i> ORVEXA CLOUD — REGISTERED STARTUP
+        </div>
+        <h1>Enterprise-Grade VPS<br>& Minecraft Hosting</h1>
+        <p>AMD EPYC™ · Intel Xeon® · NVMe SSD · 24/7 Support · Starting at ₹249/month</p>
+    </div>
+
+    <!-- Company Profile Section (matches your AWS application details) -->
+    <div id="company" class="profile-card fade-up">
+        <div class="profile-grid">
+            <div class="profile-info">
+                <h2><i class="fas fa-building"></i> Orvexa Cloud</h2>
+                <p><strong>Founder:</strong> Muhammed Irash | <strong>Role:</strong> CEO | <strong>Location:</strong> Palakkad, Kerala, India - 678582</p>
+                <div class="info-row">
+                    <div class="info-item"><i class="fas fa-calendar"></i> Founded: August 26, 2025</div>
+                    <div class="info-item"><i class="fas fa-users"></i> Team Size: 1-10 employees</div>
+                    <div class="info-item"><i class="fas fa-chart-line"></i> Stage: Launched & Iterating</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-item"><i class="fas fa-envelope"></i> irashmuhd@gmail.com</div>
+                    <div class="info-item"><i class="fas fa-phone"></i> +91 8281170714</div>
+                    <div class="info-item"><i class="fab fa-discord"></i> discord.gg/GrfeebAEDk</div>
+                </div>
+                <p style="margin-top: 1rem;"><strong>🎯 Mission:</strong> Democratize access to enterprise-grade AMD EPYC & Intel Xeon powered servers for developers, startups, and gamers across India and Southeast Asia.</p>
+            </div>
+            <div class="stats-box">
+                <h3><i class="fas fa-chart-simple"></i> Startup Snapshot</h3>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li><i class="fas fa-microchip"></i> AMD EPYC & Intel Xeon</li>
+                    <li><i class="fas fa-database"></i> 100% NVMe SSD</li>
+                    <li><i class="fas fa-globe"></i> India, Singapore, Germany</li>
+                    <li><i class="fas fa-shield-alt"></i> DDoS Protection</li>
+                    <li><i class="fab fa-aws"></i> AWS Activate Applicant</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- VPS Plans Section -->
+    <div id="plans" class="fade-up">
+        <div class="section-title"><i class="fas fa-microchip"></i> VPS Hosting Plans</div>
+        <div class="tabs">
+            <button class="tab active" data-family="amd">⚡ AMD EPYC™</button>
+            <button class="tab" data-family="intel">🔥 Intel Xeon®</button>
+        </div>
+
+        <div id="amd-plans" class="plans-grid">
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fas fa-microchip"></i> AMD EPYC 7452</div>
+                <div class="plan-title">EPYC Essential</div>
+                <div class="price">₹359<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> 2 vCPU (Dedicated)</li>
+                    <li><i class="fas fa-memory"></i> 4 GB DDR4 ECC</li>
+                    <li><i class="fas fa-hdd"></i> 80 GB NVMe SSD</li>
+                    <li><i class="fas fa-tachometer-alt"></i> 1 Gbps Unmetered</li>
+                </ul>
+                <button class="btn-order order-btn" data-plan="AMD EPYC Essential ₹359">Deploy Now</button>
+            </div>
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fas fa-microchip"></i> AMD EPYC 7643</div>
+                <div class="plan-title">EPYC Performance</div>
+                <div class="price">₹659<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> 4 vCPU (Milan)</li>
+                    <li><i class="fas fa-memory"></i> 8 GB RAM</li>
+                    <li><i class="fas fa-hdd"></i> 160 GB NVMe</li>
+                    <li><i class="fas fa-shield-alt"></i> DDoS Protection</li>
+                </ul>
+                <button class="btn-order order-btn" data-plan="AMD EPYC Performance ₹659">Deploy Now</button>
+            </div>
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fas fa-microchip"></i> AMD EPYC 9004</div>
+                <div class="plan-title">EPYC Flagship</div>
+                <div class="price">₹1,199<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> 8 vCPU (Genoa)</li>
+                    <li><i class="fas fa-memory"></i> 16 GB DDR5 ECC</li>
+                    <li><i class="fas fa-database"></i> 320 GB NVMe</li>
+                    <li><i class="fas fa-star"></i> Priority Support</li>
+                </ul>
+                <button class="btn-order order-btn" data-plan="AMD EPYC Flagship ₹1199">Deploy Now</button>
+            </div>
+        </div>
+
+        <div id="intel-plans" class="plans-grid" style="display: none;">
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fab fa-intel"></i> Intel Xeon Gold</div>
+                <div class="plan-title">Xeon Core</div>
+                <div class="price">₹389<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> 2 vCPU (Gold 6254)</li>
+                    <li><i class="fas fa-memory"></i> 4 GB DDR4</li>
+                    <li><i class="fas fa-hdd"></i> 80 GB NVMe</li>
+                    <li><i class="fas fa-tachometer-alt"></i> 1 Gbps</li>
+                </ul>
+                <button class="btn-order order-btn" data-plan="Intel Xeon Core ₹389">Deploy Now</button>
+            </div>
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fab fa-intel"></i> Intel Xeon Platinum</div>
+                <div class="plan-title">Xeon Power</div>
+                <div class="price">₹699<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> 4 vCPU (Platinum)</li>
+                    <li><i class="fas fa-memory"></i> 8 GB RAM</li>
+                    <li><i class="fas fa-hdd"></i> 160 GB NVMe</li>
+                    <li><i class="fas fa-fan"></i> AVX-512</li>
+                </ul>
+                <button class="btn-order order-btn" data-plan="Intel Xeon Power ₹699">Deploy Now</button>
+            </div>
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fab fa-intel"></i> Intel Xeon Scalable</div>
+                <div class="plan-title">Xeon Enterprise</div>
+                <div class="price">₹1,299<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> 8 vCPU (Scalable)</li>
+                    <li><i class="fas fa-memory"></i> 16 GB DDR5</li>
+                    <li><i class="fas fa-hdd"></i> 500 GB NVMe</li>
+                    <li><i class="fas fa-chart-line"></i> 10Gbit Port</li>
+                </ul>
+                <button class="btn-order order-btn" data-plan="Intel Xeon Enterprise ₹1299">Deploy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minecraft Hosting -->
+    <div id="minecraft" class="fade-up">
+        <div class="section-title"><i class="fas fa-cube"></i> Minecraft Server Hosting</div>
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fas fa-memory"></i> 4GB RAM</div>
+                <div class="plan-title">Minecraft Starter</div>
+                <div class="price">₹249<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> AMD/Intel CPU</li>
+                    <li><i class="fas fa-shield-alt"></i> DDoS Protection</li>
+                    <li><i class="fas fa-users"></i> Unlimited Slots</li>
+                </ul>
+                <button class="btn-order mc-btn" data-plan="Minecraft Starter ₹249">Order Server</button>
+            </div>
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fas fa-memory"></i> 8GB RAM</div>
+                <div class="plan-title">Minecraft Pro</div>
+                <div class="price">₹459<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> Dedicated vCPU</li>
+                    <li><i class="fas fa-code-branch"></i> Modpacks Ready</li>
+                    <li><i class="fas fa-headset"></i> 24/7 Support</li>
+                </ul>
+                <button class="btn-order mc-btn" data-plan="Minecraft Pro ₹459">Order Server</button>
+            </div>
+            <div class="plan-card">
+                <div class="cpu-tag"><i class="fas fa-memory"></i> 16GB RAM</div>
+                <div class="plan-title">Minecraft Extreme</div>
+                <div class="price">₹849<small>/month</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-microchip"></i> High-Frequency CPU</li>
+                    <li><i class="fas fa-database"></i> Free MySQL</li>
+                    <li><i class="fas fa-globe"></i> 500+ Mods</li>
+                </ul>
+                <button class="btn-order mc-btn" data-plan="Minecraft Extreme ₹849">Order Server</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Bar -->
+    <div class="contact-bar fade-up">
+        <div><i class="fas fa-cloud"></i> <strong>Orvexa Cloud</strong> | orvexa.cloud | Panel: panel.orvexacloud.qzz.io</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <span><i class="fas fa-envelope"></i> irashmuhd@gmail.com</span>
+            <span><i class="fas fa-phone"></i> +91 8281170714</span>
+            <button id="copyEmail" class="copy-btn"><i class="far fa-copy"></i> Copy Email</button>
+        </div>
+    </div>
+
+    <footer class="fade-up">
+        <p>© 2025 Orvexa Cloud — Founded by Muhammed Irash, Palakkad, Kerala. All trademarks are property of their respective owners.</p>
+        <p style="margin-top: 0.5rem;">📍 Registered Startup | AWS Activate Applicant | Building for India & SEA</p>
+    </footer>
+</div>
+
+<script>
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Tab switching
+    const amdDiv = document.getElementById('amd-plans');
+    const intelDiv = document.getElementById('intel-plans');
+    const tabs = document.querySelectorAll('.tab');
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const family = tab.getAttribute('data-family');
+            if(family === 'amd') {
+                amdDiv.style.display = 'grid';
+                intelDiv.style.display = 'none';
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            } else {
+                amdDiv.style.display = 'none';
+                intelDiv.style.display = 'grid';
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            }
+        });
+    });
+
+    // Toast function
+    function showToast(msg, icon = 'check-circle') {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<i class="fas fa-${icon}" style="color:#5EE0FF"></i> ${msg} <span style="margin-left:10px;cursor:pointer;" onclick="this.parentElement.remove()">✕</span>`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    // Order buttons
+    document.querySelectorAll('.order-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const plan = btn.getAttribute('data-plan') || 'VPS Plan';
+            showToast(`🚀 ${plan} provisioning started! Check Discord for details.`, 'rocket');
+        });
+    });
+
+    document.querySelectorAll('.mc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const plan = btn.getAttribute('data-plan') || 'Minecraft Server';
+            showToast(`🎮 ${plan} ordered! Setup in progress. Join Discord for IP.`, 'gamepad');
+        });
+    });
+
+    // Copy email
+    const copyBtn = document.getElementById('copyEmail');
+    if(copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('irashmuhd@gmail.com');
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy Email', 1500);
+            showToast('Email copied: irashmuhd@gmail.com', 'copy');
+        });
+    }
+
+    // Initial visibility
+    setTimeout(() => {
+        document.querySelectorAll('.fade-up').forEach(el => {
+            if(el.getBoundingClientRect().top < window.innerHeight - 60) {
+                el.classList.add('visible');
+            }
+        });
+    }, 100);
+</script>
+</body>
+</html>
